@@ -1,0 +1,9 @@
+op,id,arg
+consulta,T2,
+atencion,,
+cancelacion,T3,
+cancelacion,T6,
+alta,T7,1
+alta,T7,2
+atencion,,
+consulta,T4,

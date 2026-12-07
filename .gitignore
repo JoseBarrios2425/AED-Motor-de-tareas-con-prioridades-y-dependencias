@@ -1,0 +1,22 @@
+# Archivos compilados de Java
+*.class
+*.jar
+*.war
+*.ear
+bin/
+out/
+build/
+
+# Configuración local de IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Archivos temporales del sistema operativo (Windows / Linux / macOS)
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.swp
+*~

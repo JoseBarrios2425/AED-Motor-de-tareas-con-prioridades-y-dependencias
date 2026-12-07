@@ -1,0 +1,2 @@
+tipo,archivo,fuente,fecha,version,licencia,tamano_bytes,sha256,particion,transformacion
+externo,data/external/montage-chameleon-2mass-005d-001.json,WfInstances (wfcommons/WfInstances),2026-12-07,cc98352dbab15b87d0968e3a4e1b7742b60f0ca1,LGPL-3.0,111791,ce48aaae97f9ac253d6df48d0da86a244cb40bcff02229e30c10af0db72629fa,evaluacion_externa,Original sin modificar; extraer 58 tareas y parents a tasks.csv y deps.csv

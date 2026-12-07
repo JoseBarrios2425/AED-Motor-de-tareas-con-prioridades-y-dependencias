@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "seedsFile": "data/seeds.csv",
+  "environment": {
+    "javaRelease": 17,
+    "maxHeap": "512m",
+    "maxSecondsPerRun": 60,
+    "measureWallTime": false,
+    "warmupRuns": 0,
+    "timedRepetitions": 1
+  },
+  "principal": {
+    "variants": ["linear_scan", "indexed_heap"],
+    "sizes": [32, 128, 512],
+    "regimes": ["normal", "structured", "adversarial"],
+    "deterministicRuns": 1
+  },
+  "cs166": {
+    "variants": ["avl", "scapegoat"],
+    "size": 128,
+    "regime": "structured",
+    "scapegoatAlpha": 0.7,
+    "deterministicRuns": 1
+  },
+  "external": {
+    "dataset": "montage-chameleon-2mass-005d-001",
+    "tasksCount": 58,
+    "variants": ["linear_scan", "indexed_heap"],
+    "deterministicRuns": 1
+  }
+}
