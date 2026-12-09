@@ -8,6 +8,7 @@
 
 ## Bitácora de avances y atribución
 
-| Fecha | Hito / Semana | Tarea realizada | Archivos principales | Prueba asociada | Origen / Atribución | SHA corto                  |
-| --- | --- | --- | --- | --- | --- |----------------------------|
-| 2026-12-07 | H1 | Estructura inicial, `.gitignore`, scripts base, protocolo y declaraciones | `.gitignore`, `DECLARACIONES.md`, `CONTRIBUTIONS.md`, `experiments/protocol.md`, `experiments/configuration.json` | N/A | Propio | *Anotar depues del commit* |
+| Fecha      | Hito / Semana | Tarea realizada                                                                                | Archivos principales                                                                                              | Prueba asociada | Origen / Atribución | SHA corto |
+|------------|---------------|------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|----------------|---------------------|----|
+| 2026-12-07 | H1            | Estructura inicial, `.gitignore`, scripts base, protocolo y declaraciones                      | `.gitignore`, `DECLARACIONES.md`, `CONTRIBUTIONS.md`, `experiments/protocol.md`, `experiments/configuration.json` | N/A            | Propio              | *13df4b3* |
+| 2026-12-09 | Semana 1      | Modelos base (`ContractException`,`Status`,`Task`), `DynamicArray`, `TaskLedger` y pruebas AAA | `src/g04/model/ContractException.java`, `src/g04/model/Status.java`, `src/g04/model/Task.java`, `src/g04/ds/DynamicArray.java`, `src/g04/ds/TaskLedger.java`, `tests/g04/tests/TestAssert.java`, `tests/g04/tests/S01Test.java`, `test.sh`| `S01Test`| Propio| sha|
