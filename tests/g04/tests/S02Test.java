@@ -6,131 +6,106 @@ import g04.ds.SLList;
 import g04.model.ContractException;
 import g04.model.Status;
 import g04.model.Task;
+
 import static g04.tests.TestAssert.*;
 
 public class S02Test {
 
     public static void main(String[] args) {
-        sllistDebeSoportarAddPushYPop();
-        sllistDebeRestablecerTailAlVaciarYReinsertar();
-        dllistDebeInsertarYRemoverEnPosicionIntermedia();
-        dllistDebeRecorrerDesdeElExtremoMasCercano();
-        dllistDebeLanzarExcepcionConIndiceInvalido();
-        historialDebeRetirarRegistroProvisionalIntermedio();
-        System.out.println("[OK] S02Test: 6/6 pruebas pasaron.");
+        testMismaSecuenciaEnSLListYDLList();
+        testLocalizacionDesdeExtremoCercanoEnDLList();
+        testDropOperationInicialIntermediaYFinal();
+        System.out.println("[OK] S02Test: 3/3 pruebas pasaron.");
     }
 
-    private static void sllistDebeSoportarAddPushYPop() {
+    private static void testMismaSecuenciaEnSLListYDLList() {
         // Arrange
-        SLList<String> lista = new SLList<>();
-        lista.add("T2");
-        lista.add("T3");
+        SLList<String> sll = new SLList<>();
+        DLList<String> dll = new DLList<>();
+        sll.add("A1");
+        sll.add("A2");
+        sll.push("A0");
+        dll.add(0, "A1");
+        dll.add(1, "A2");
+        dll.add(0, "A0");
+
+        // Act & Assert
+        assertEquals(3, sll.size(), "tamano en SLList");
+        assertEquals(3, dll.size(), "tamano en DLList");
+        assertEquals("A0", sll.pop(), "frontal en SLList");
+        assertEquals("A0", dll.remove(0), "frontal en DLList");
+        assertEquals("A1", sll.pop(), "segundo en SLList");
+        assertEquals("A1", dll.remove(0), "segundo en DLList");
+        assertEquals("A2", sll.pop(), "ultimo en SLList");
+        assertEquals("A2", dll.remove(0), "ultimo en DLList");
+        assertNull(sll.pop(), "SLList vacia devuelve null");
 
         // Act
-        lista.push("T1");
-        String primero = lista.pop();
-        String segundo = lista.pop();
-        String tercero = lista.pop();
+        sll.add("A3");
 
         // Assert
-        assertEquals("T1", primero, "pop debe retirar la cabeza insertada con push");
-        assertEquals("T2", segundo, "segundo elemento en orden FIFO");
-        assertEquals("T3", tercero, "ultimo elemento conservado en tail");
-        assertEquals(0, lista.size(), "lista vacia tras extraer todos");
+        assertEquals(1, sll.size(), "tail restablecido tras vaciar SLList");
+        assertEquals("A3", sll.pop(), "extrae elemento reinsertado");
     }
 
-    private static void sllistDebeRestablecerTailAlVaciarYReinsertar() {
+    private static void testLocalizacionDesdeExtremoCercanoEnDLList() {
         // Arrange
-        SLList<Integer> lista = new SLList<>();
-        lista.push(10);
+        DLList<String> dll = new DLList<>();
+        dll.add(0, "T0");
+        dll.add(1, "T1");
+        dll.add(2, "T2");
+        dll.add(3, "T3");
+        dll.add(4, "T4");
 
         // Act
-        Integer extraido = lista.pop();
-        Integer vacio = lista.pop();
-        lista.add(20);
-        lista.add(30);
+        String ultimo = dll.get(4);
+        long pasosUltimo = dll.getPasosRecorrido();
+        String penultimo = dll.get(3);
+        long pasosPenultimo = dll.getPasosRecorrido();
 
         // Assert
-        assertEquals(Integer.valueOf(10), extraido, "unico elemento extraido");
-        assertNull(vacio, "pop en lista vacia devuelve null");
-        assertEquals(2, lista.size(), "tamano tras reinsertar dos elementos");
-        assertEquals(Integer.valueOf(20), lista.pop(), "head actualizado tras vaciado");
-        assertEquals(Integer.valueOf(30), lista.pop(), "tail enlazado correctamente al segundo add");
-    }
-
-    private static void dllistDebeInsertarYRemoverEnPosicionIntermedia() {
-        // Arrange
-        DLList<String> lista = new DLList<>();
-        lista.add(0, "T1");
-        lista.add(1, "T3");
-        lista.add(1, "T2");
-
-        // Act
-        String eliminado = lista.remove(1);
-
-        // Assert
-        assertEquals("T2", eliminado, "elemento removido en indice 1");
-        assertEquals(2, lista.size(), "tamano tras remover");
-        assertEquals("T1", lista.get(0), "indice 0");
-        assertEquals("T3", lista.get(1), "indice 1 tras remover");
-    }
-
-    private static void dllistDebeRecorrerDesdeElExtremoMasCercano() {
-        // Arrange
-        DLList<Integer> lista = new DLList<>();
-        for (int i = 0; i < 10; i++) {
-            lista.add(lista.size(), i);
-        }
-
-        // Act
-        Integer ultimo = lista.get(9);
-        long pasosAlUltimo = lista.getPasosRecorrido();
-        Integer penultimo = lista.get(8);
-        long pasosTotales = lista.getPasosRecorrido();
-
-        // Assert
-        assertEquals(Integer.valueOf(9), ultimo, "ultimo elemento");
-        assertEquals(0, pasosAlUltimo, "acceso al ultimo debe partir de dummy.prev sin saltos");
-        assertEquals(Integer.valueOf(8), penultimo, "penultimo elemento");
-        assertEquals(1, pasosTotales, "acceso al penultimo debe dar solo 1 salto");
-    }
-
-    private static void dllistDebeLanzarExcepcionConIndiceInvalido() {
-        // Arrange
-        DLList<String> lista = new DLList<>();
-        lista.add(0, "T1");
+        assertEquals("T4", ultimo, "accede al ultimo elemento");
+        assertEquals(0, pasosUltimo, "parte desde dummy.prev sin saltos");
+        assertEquals("T3", penultimo, "accede al penultimo elemento");
+        assertEquals(1, pasosPenultimo, "solo da un salto desde dummy.prev");
 
         // Act & Assert
         assertThrows(
                 IndexOutOfBoundsException.class,
-                () -> lista.get(3),
-                "get fuera de rango"
+                () -> dll.get(8),
+                "indice fuera de rango"
         );
     }
 
-    private static void historialDebeRetirarRegistroProvisionalIntermedio() {
+    private static void testDropOperationInicialIntermediaYFinal() {
         // Arrange
         ExecutionHistory historial = new ExecutionHistory();
         Task t1 = new Task("T1", 1, Status.FINALIZADA);
-        Task t2Provisional = new Task("T2", 2, Status.PENDIENTE);
+        Task t2 = new Task("T2", 2, Status.PENDIENTE);
         Task t3 = new Task("T3", 1, Status.FINALIZADA);
+        Task t4 = new Task("T4", 3, Status.PENDIENTE);
         historial.registrar(t1);
-        historial.registrar(t2Provisional);
+        historial.registrar(t2);
         historial.registrar(t3);
+        historial.registrar(t4);
 
         // Act
-        Task retirada = historial.dropOperation(1);
+        Task retiradaIntermedia = historial.dropOperation(1);
+        Task retiradaInicial = historial.dropOperation(0);
+        Task retiradaFinal = historial.dropOperation(1);
 
         // Assert
-        assertEquals(t2Provisional, retirada, "debe retirar el registro provisional en indice 1");
-        assertEquals(2, historial.size(), "tamano tras retirar provisional");
-        assertEquals(t1, historial.dropOperation(0), "primer registro conservado en orden");
-        assertEquals(t3, historial.dropOperation(0), "ultimo registro enlazado sin huecos");
-        assertEquals(0, historial.size(), "historial vacio tras retirar los restantes");
+        assertEquals(t2, retiradaIntermedia, "retira operacion intermedia");
+        assertEquals(t1, retiradaInicial, "retira operacion inicial");
+        assertEquals(t4, retiradaFinal, "retira operacion final");
+        assertEquals(1, historial.size(), "queda solo T3 en el historial");
+        assertEquals(t3, historial.dropOperation(0), "T3 conservada en orden");
+
+        // Act & Assert
         assertThrows(
                 ContractException.class,
                 () -> historial.registrar(null),
-                "no debe aceptar tarea nula"
+                "rechaza registro nulo"
         );
     }
 }

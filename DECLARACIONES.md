@@ -6,9 +6,10 @@ Declaro que los aportes atribuidos a mi persona corresponden a mi trabajo; he id
 ## Uso de Inteligencia Artificial
 Se declara uso permitido de IA únicamente para consultas generales de estructura, herramientas, documentación y organización del trabajo, sin delegar la implementación ni las pruebas evaluadas del núcleo.
 
-| Fecha | Herramienta | Propósito | Consulta o resumen fiel | Parte afectada | Cómo se verificó |
-| --- | --- | --- | --- | --- | --- |
-| 2026-12-07 | Gemini | Organización y herramientas | Consultas sobre estructura de carpetas, `.gitignore`, saltos de línea LF en scripts `.sh` y requisitos de H1 | Configuración inicial y documentación base | Contrastado directamente con el reglamento y la guía de entrega del curso |
+| Fecha | Herramienta | Propósito                                             | Consulta o resumen fiel                                                                                                                                                              | Parte afectada                             | Cómo se verificó                                                                                          |
+| --- | --- |-------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|-----------------------------------------------------------------------------------------------------------|
+| 2026-12-07 | Gemini | Organización y herramientas                           | Consultas sobre estructura de carpetas, `.gitignore`, saltos de línea LF en scripts `.sh` y requisitos de H1                                                                         | Configuración inicial y documentación base | Contrastado directamente con el reglamento y la guía de entrega del curso                                 |
+| 2026-12-14 | Gemini | Aprendizaje sobre la creación de pruebas (patrón AAA) | Explicación conceptual y ejemplos guía sobre cómo estructurar pruebas unitarias siguiendo el patrón *Arrange-Act-Assert* (AAA), al tratarse de una metodología no explicada en clase | Tests de ejemplo (`S01Test` y `S02Test`)   | Contrastado con los criterios de la matriz de evaluación y validado mediante ejecución local en `test.sh` |
 
 ## Fuentes, material de clase y colaboración
 * **Colaboración:** Proyecto individual (Rol A), sin colaboradores externos.

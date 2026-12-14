@@ -4,7 +4,7 @@ package g04.ds;
  * Adaptación didáctica de Open Data Structures, Pat Morin.
  * Invariante: dummy.next.prev==dummy y dummy.prev.next==dummy.
  */
-public class DLList<T> {
+public class DLList<T> implements Deque<T> {
 
     private static class Node<T> {
         T x;
@@ -83,4 +83,36 @@ public class DLList<T> {
         n--;
         return x;
     }
+
+    @Override
+    public void addFirst(T x) {
+        addBefore(dummy.next, x);
+    }
+
+    @Override
+    public void addLast(T x) {
+        addBefore(dummy, x);
+    }
+
+    @Override
+    public T removeFirst() {
+        return (n == 0) ? null : remove(0);
+    }
+
+    @Override
+    public T removeLast() {
+        return (n == 0) ? null : remove(n - 1);
+    }
+
+    @Override
+    public T peekFirst() {
+        return (n == 0) ? null : dummy.next.x;
+    }
+
+    @Override
+    public T peekLast() {
+        return (n == 0) ? null : dummy.prev.x;
+    }
 }
+
+

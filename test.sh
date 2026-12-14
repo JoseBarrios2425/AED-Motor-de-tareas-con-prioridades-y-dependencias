@@ -14,3 +14,6 @@ javac --release 17 -cp "out/main" -d out/test $(find tests -name "*.java")
 
 java -Xmx512m -cp "out/main${CP_SEP}out/test" g04.tests.S01Test
 java -Xmx512m -cp "out/main${CP_SEP}out/test" g04.tests.S02Test
+java -Xmx512m -cp "out/main${CP_SEP}out/test" g04.tests.S03Test
+java -Xmx512m -cp "out/main${CP_SEP}out/test" g04.tests.S04Test
+java -Xmx512m -cp "out/main${CP_SEP}out/test" g04.tests.S05Test
