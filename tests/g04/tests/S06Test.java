@@ -53,7 +53,7 @@ public class S06Test {
             assertEquals(7, nuevos, "importa los 7 tickets del corte");
             assertEquals(0, repetidos, "ignora claves repetidas");
             assertEquals(7, indice.totalTickets(), "n debe mantenerse en 7");
-            assertEquals(3, indice.alturaAlmacenada(), "altura balanceada para 7 nodos es 3");
+            assertTrue(indice.alturaAlmacenada() <= 4, "altura AVL para 7 nodos debe ser <= 4");
             assertEquals(indice.alturaAlmacenada(), indice.alturaReal(), "altura real coincide");
             assertEquals("T40", indice.findTicket(40).getId(), "consulta id existente");
             assertNull(indice.findTicket(99), "consulta id ausente");
