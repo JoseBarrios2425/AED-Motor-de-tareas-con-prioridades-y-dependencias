@@ -1,0 +1,8 @@
+id,prioridad,estado,orden_atencion,bloqueos
+T1,1,finalizada,-1,0
+T2,2,finalizada,0,0
+T3,2,lista,-1,0
+T4,1,pendiente,-1,1
+T5,3,pendiente,-1,1
+T6,4,cancelada,-1,0
+T7,1,finalizada,1,0

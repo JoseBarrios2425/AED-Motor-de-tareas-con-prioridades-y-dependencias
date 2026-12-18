@@ -1,0 +1,9 @@
+operacion,resultado,id,razon
+consulta,ok,T2,estado=lista;prioridad=2;orden=-1;bloqueos=0
+atencion,ok,T2,prioridad=2;orden=0
+cancelacion,rechazada,T3,No se puede cancelar un prerrequisito activo: T3
+cancelacion,ok,T6,cancelada
+alta,ok,T7,prioridad=1;estado=lista
+alta,rechazada,T7,Id duplicado en catalogo: T7
+atencion,ok,T7,prioridad=1;orden=1
+consulta,ok,T4,estado=pendiente;prioridad=1;orden=-1;bloqueos=1

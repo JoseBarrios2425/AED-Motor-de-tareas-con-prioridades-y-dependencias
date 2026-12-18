@@ -24,13 +24,13 @@ public enum Status {
         if(entrada == null){
             throw new ContractException("Estado inicial nulo en tasks.csv");
         }
-        if("pendiennte".equals(entrada)){
+        if("pendiente".equals(entrada)){
             return PENDIENTE;
         }
         if("finalizada".equals(entrada)){
             return FINALIZADA;
         }
-        throw new ContractException("Estado inicial invalido en tasks.csv: '" + entrada + "' (solo se permite 'pendiente' o 'finalizado')");
+        throw new ContractException("Estado inicial invalido en tasks.csv: '" + entrada + "' (solo se permite 'pendiente' o 'finalizada')");
 
     }
 

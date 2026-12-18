@@ -22,3 +22,6 @@ java -Xmx512m -cp "out/main${CP_SEP}out/test" g04.tests.S07Test
 java -Xmx512m -cp "out/main${CP_SEP}out/test" g04.tests.S08Test
 java -Xmx512m -cp "out/main${CP_SEP}out/test" g04.tests.S09Test
 java -Xmx512m -cp "out/main${CP_SEP}out/test" g04.tests.S10Test
+java -Xmx512m -cp "out/main${CP_SEP}out/test" g04.tests.S11Test
+java -Xmx512m -cp "out/main${CP_SEP}out/test" g04.tests.S12Test
+java -Xmx512m -cp "out/main${CP_SEP}out/test" g04.tests.S13Test
